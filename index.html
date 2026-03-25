@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aznik Premium E-Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-stone-50 text-stone-800 font-dm">
+
+  <!-- ── NAVBAR ── -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="#" class="logo text-2xl font-cormorant font-semibold tracking-[0.15em] text-stone-900">Aznik</a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-stone-500">
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="all">All</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="clothing">Clothing</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="accessories">Accessories</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="home">Home</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-5">
+        <!-- Search -->
+        <button id="searchToggle" class="text-stone-500 hover:text-stone-900 transition-colors" aria-label="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <!-- Wishlist -->
+        <button id="wishlistBtn" class="relative text-stone-500 hover:text-stone-900 transition-colors" aria-label="Wishlist">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="wishlistCount" class="hidden absolute -top-1.5 -right-1.5 bg-amber-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <!-- Cart -->
+        <button id="cartBtn" class="relative text-stone-500 hover:text-stone-900 transition-colors" aria-label="Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cartCount" class="hidden absolute -top-1.5 -right-1.5 bg-stone-900 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <!-- Hamburger -->
+        <button id="mobileMenuBtn" class="md:hidden text-stone-500 hover:text-stone-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Search bar -->
+    <div id="searchBar" class="hidden bg-white border-t border-stone-100 px-6 py-3">
+      <input id="searchInput" type="text" placeholder="Search products…" class="w-full max-w-xl mx-auto block text-sm outline-none bg-transparent placeholder-stone-400 text-stone-700"/>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-stone-100 px-6 py-4">
+      <ul class="flex flex-col gap-4 text-xs tracking-widest uppercase text-stone-500">
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="all">All</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="clothing">Clothing</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="accessories">Accessories</a></li>
+        <li><a href="#" class="nav-link hover:text-stone-900 transition-colors" data-filter="home">Home</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero-section relative min-h-screen flex items-end overflow-hidden">
+    <div class="hero-bg absolute inset-0"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pb-24 w-full">
+      <p class="hero-label text-xs tracking-[0.3em] uppercase text-amber-600 mb-4 opacity-0">New Collection — 2025</p>
+      <h1 class="hero-title font-cormorant text-7xl md:text-[9rem] leading-none text-white font-light opacity-0">
+        Crafted<br/><em class="italic">for the</em><br/>Discerning
+      </h1>
+      <div class="hero-actions flex items-center gap-6 mt-10 opacity-0">
+        <a href="#products" class="btn-primary inline-block px-10 py-4 bg-white text-stone-900 text-xs tracking-widest uppercase hover:bg-stone-900 hover:text-white transition-all duration-300">Shop Now</a>
+        <a href="#featured" class="text-white/70 text-xs tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2">
+          Explore
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 right-8 flex flex-col items-center gap-2 text-white/40">
+      <span class="text-[9px] tracking-widest uppercase" style="writing-mode:vertical-rl">Scroll</span>
+      <div class="scroll-line w-px h-12 bg-white/30 overflow-hidden"><div class="scroll-fill w-full bg-white/60"></div></div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="bg-stone-900 text-stone-400 py-3 overflow-hidden">
+    <div class="marquee-track flex gap-16 whitespace-nowrap text-[10px] tracking-[0.25em] uppercase">
+      <span>Free shipping over $150</span><span class="text-amber-600">✦</span>
+      <span>Handcrafted Quality</span><span class="text-amber-600">✦</span>
+      <span>30-Day Returns</span><span class="text-amber-600">✦</span>
+      <span>Sustainable Materials</span><span class="text-amber-600">✦</span>
+      <span>Free shipping over $150</span><span class="text-amber-600">✦</span>
+      <span>Handcrafted Quality</span><span class="text-amber-600">✦</span>
+      <span>30-Day Returns</span><span class="text-amber-600">✦</span>
+      <span>Sustainable Materials</span><span class="text-amber-600">✦</span>
+      <span>Free shipping over $150</span><span class="text-amber-600">✦</span>
+      <span>Handcrafted Quality</span><span class="text-amber-600">✦</span>
+      <span>30-Day Returns</span><span class="text-amber-600">✦</span>
+      <span>Sustainable Materials</span><span class="text-amber-600">✦</span>
+    </div>
+  </div>
+
+  <!-- ── FEATURED CATEGORIES ── -->
+  <section id="featured" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <p class="text-xs tracking-widest uppercase text-amber-600 mb-2">Curated Selections</p>
+        <h2 class="font-cormorant text-5xl font-light text-stone-900">Shop by Category</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="category-card relative overflow-hidden group cursor-pointer aspect-[3/4]" data-filter="clothing">
+        <div class="cat-bg cat-bg-1 absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-6 left-6">
+          <img src="Clothing.jpg" alt="Clothing">
+          <p class="text-white font-cormorant text-3xl font-light">Clothing</p>
+          <p class="text-white/60 text-xs tracking-widest uppercase mt-1">24 pieces</p>
+        </div>
+      </div>
+      <div class="category-card relative overflow-hidden group cursor-pointer aspect-[3/4] md:mt-12" data-filter="accessories">
+        <div class="cat-bg cat-bg-2 absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-6 left-6">
+          <img src="Accessories.webp" alt="">
+          <p class="text-white font-cormorant text-3xl font-light">Accessories</p>
+          <p class="text-white/60 text-xs tracking-widest uppercase mt-1">18 pieces</p>
+        </div>
+      </div>
+      <div class="category-card relative overflow-hidden group cursor-pointer aspect-[3/4]" data-filter="home">
+        <div class="cat-bg cat-bg-3 absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-6 left-6">
+          <img src="Home.jpg" alt="">
+          <p class="text-white font-cormorant text-3xl font-light">Home</p>
+          <p class="text-white/60 text-xs tracking-widest uppercase mt-1">12 pieces</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ── -->
+  <section id="products" class="max-w-7xl mx-auto px-6 py-12 pb-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <p class="text-xs tracking-widest uppercase text-amber-600 mb-2">Our Collection</p>
+        <h2 class="font-cormorant text-5xl font-light text-stone-900">All Products</h2>
+      </div>
+      <!-- Sort & Filter -->
+      <div class="flex items-center gap-4">
+        <div class="flex gap-2 text-xs tracking-widest uppercase">
+          <button class="filter-btn active px-4 py-2 border border-stone-900 bg-stone-900 text-white transition-all" data-filter="all">All</button>
+          <button class="filter-btn px-4 py-2 border border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900 transition-all" data-filter="clothing">Clothing</button>
+          <button class="filter-btn px-4 py-2 border border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900 transition-all" data-filter="accessories">Accessories</button>
+          <button class="filter-btn px-4 py-2 border border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900 transition-all" data-filter="home">Home</button>
+        </div>
+        <select id="sortSelect" class="text-xs tracking-widest uppercase border border-stone-200 px-3 py-2 text-stone-500 bg-transparent outline-none cursor-pointer hover:border-stone-900 transition-all">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low–High</option>
+          <option value="price-desc">Price: High–Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
+      <!-- Products rendered by JS -->
+    </div>
+    <p id="noResults" class="hidden text-center text-stone-400 py-20 font-cormorant text-2xl italic">No products found.</p>
+  </section>
+
+  <!-- ── PROMO BANNER ── -->
+  <section class="promo-section relative py-32 overflow-hidden">
+    <div class="promo-bg absolute inset-0"></div>
+    <div class="relative z-10 text-center px-6">
+      <p class="text-xs tracking-[0.3em] uppercase text-amber-400 mb-4">Limited Time</p>
+      <h2 class="font-cormorant text-6xl md:text-8xl font-light text-white mb-6">
+        20% Off<br/><em>Everything</em>
+      </h2>
+      <p class="text-white/60 text-sm tracking-wider mb-10">Use code <span class="text-amber-400 font-medium tracking-widest">Aznik20</span> at checkout</p>
+      <a href="#products" class="inline-block px-12 py-4 border border-white/40 text-white text-xs tracking-widest uppercase hover:bg-white hover:text-stone-900 transition-all duration-300">Shop the Sale</a>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="max-w-3xl mx-auto px-6 py-24 text-center">
+    <p class="text-xs tracking-widest uppercase text-amber-600 mb-3">Stay Connected</p>
+    <h2 class="font-cormorant text-5xl font-light text-stone-900 mb-4">Join the Inner Circle</h2>
+    <p class="text-stone-500 text-sm leading-relaxed mb-10">Be the first to know about new arrivals, exclusive events, and private sales.</p>
+    <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input type="email" id="emailInput" placeholder="Your email address" class="flex-1 border-b border-stone-300 py-3 text-sm text-stone-700 placeholder-stone-400 outline-none focus:border-stone-900 transition-colors bg-transparent"/>
+      <button type="submit" class="px-8 py-3 bg-stone-900 text-white text-xs tracking-widest uppercase hover:bg-amber-700 transition-colors duration-300 whitespace-nowrap">Subscribe</button>
+    </form>
+    <p id="newsletterMsg" class="hidden mt-4 text-amber-600 text-sm"></p>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="bg-stone-900 text-stone-400 px-6 py-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="md:col-span-1">
+        <p class="font-cormorant text-3xl text-white font-semibold tracking-widest mb-4">Aznik</p>
+        <p class="text-sm leading-relaxed text-stone-500">Premium goods crafted with intention. Timeless design for the modern aesthete.</p>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-white mb-5">Shop</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Clothing</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Accessories</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Home Goods</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-white mb-5">Help</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Size Guide</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-white mb-5">Follow</p>
+        <div class="flex gap-4">
+          <a href="#" class="w-9 h-9 border border-stone-700 flex items-center justify-center hover:border-white hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 border border-stone-700 flex items-center justify-center hover:border-white hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 border border-stone-700 flex items-center justify-center hover:border-white hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-stone-600">© 2025 Aznik. All rights reserved.</p>
+      <div class="flex gap-6 text-xs text-stone-600">
+        <a href="#" class="hover:text-stone-400 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-stone-400 transition-colors">Terms</a>
+        <a href="#" class="hover:text-stone-400 transition-colors">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ── -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col translate-x-full transition-transform duration-400">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-stone-100">
+      <h2 class="font-cormorant text-2xl font-light">Your Cart</h2>
+      <button id="closeCart" class="text-stone-400 hover:text-stone-900 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Cart items rendered by JS -->
+    </div>
+    <div class="px-6 py-6 border-t border-stone-100">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-xs tracking-widest uppercase text-stone-500">Subtotal</span>
+        <span id="cartTotal" class="font-cormorant text-2xl text-stone-900">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="w-full py-4 bg-stone-900 text-white text-xs tracking-widest uppercase hover:bg-amber-700 transition-colors duration-300">Proceed to Checkout</button>
+      <button id="clearCartBtn" class="w-full py-3 mt-2 text-xs tracking-widest uppercase text-stone-400 hover:text-stone-700 transition-colors">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- ── PRODUCT MODAL ── -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="productModal" class="bg-white max-w-3xl w-full max-h-[90vh] overflow-y-auto scale-95 opacity-0 transition-all duration-300">
+      <div class="grid md:grid-cols-2">
+        <div id="modalImg" class="aspect-square bg-stone-100 bg-cover bg-center"></div>
+        <div class="p-8 flex flex-col justify-between">
+          <div>
+            <button id="closeModal" class="float-right text-stone-400 hover:text-stone-900 transition-colors mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <p id="modalCategory" class="text-xs tracking-widest uppercase text-amber-600 mb-2"></p>
+            <h3 id="modalName" class="font-cormorant text-3xl font-light text-stone-900 mb-3"></h3>
+            <p id="modalPrice" class="text-2xl text-stone-900 font-light mb-4"></p>
+            <p id="modalDesc" class="text-sm text-stone-500 leading-relaxed mb-6"></p>
+            <!-- Size selector -->
+            <div id="modalSizeSection" class="mb-6">
+              <p class="text-xs tracking-widest uppercase text-stone-500 mb-3">Select Size</p>
+              <div id="modalSizes" class="flex gap-2 flex-wrap"></div>
+            </div>
+            <!-- Qty -->
+            <div class="flex items-center gap-4 mb-6">
+              <p class="text-xs tracking-widest uppercase text-stone-500">Qty</p>
+              <div class="flex items-center border border-stone-200">
+                <button id="qtyMinus" class="px-3 py-2 text-stone-400 hover:text-stone-900">−</button>
+                <span id="qtyDisplay" class="px-4 py-2 text-sm border-x border-stone-200">1</span>
+                <button id="qtyPlus" class="px-3 py-2 text-stone-400 hover:text-stone-900">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button id="modalAddCart" class="flex-1 py-4 bg-stone-900 text-white text-xs tracking-widest uppercase hover:bg-amber-700 transition-colors duration-300">Add to Cart</button>
+            <button id="modalAddWishlist" class="w-12 h-12 flex items-center justify-center border border-stone-200 hover:border-stone-900 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden">
+    <div class="bg-stone-900 text-white text-xs tracking-wider px-6 py-3 shadow-xl flex items-center gap-3">
+      <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+  <!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+  <div class="bg-white w-full max-w-2xl p-6 rounded shadow-lg overflow-y-auto max-h-[90vh]">
+
+    <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+
+    <!-- Form -->
+    <form id="checkoutForm" class="space-y-4">
+
+      <input type="text" id="customerName" placeholder="Full Name"
+      class="w-full border p-2" required>
+
+      <input type="text" id="customerPhone" placeholder="Phone Number"
+      class="w-full border p-2" required>
+
+      <textarea id="customerAddress" placeholder="Address"
+      class="w-full border p-2" required></textarea>
+
+      <!-- Payment -->
+      <select id="paymentMethod" class="w-full border p-2">
+        <option value="cod">Cash on Delivery</option>
+        <option value="card">Credit/Debit Card</option>
+      </select>
+
+      <!-- Order Summary -->
+      <div class="border-t pt-4">
+        <h3 class="font-bold mb-2">Order Summary</h3>
+        <div id="checkoutItems" class="text-sm space-y-2"></div>
+        <p class="font-bold mt-3">
+          Total: <span id="checkoutTotal"></span>
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-3 mt-4">
+        <button type="submit"
+        class="bg-black text-white px-4 py-2 w-full">
+        Place Order
+        </button>
+
+        <button type="button" id="closeCheckout"
+        class="border px-4 py-2 w-full">
+        Cancel
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+  <script src="app.js"></script>
+  
+</body>
+</html>

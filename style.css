@@ -1,0 +1,315 @@
+/* ──────────────────────────────────────────
+   LUXE E-Commerce — style.css
+────────────────────────────────────────── */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* Custom Tailwind config extension */
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-dm: 'DM Sans', sans-serif;
+  --amber: #b45309;
+  --stone-50: #fafaf9;
+  --stone-900: #1c1917;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: var(--font-dm); }
+
+.font-cormorant { font-family: var(--font-cormorant); }
+.font-dm        { font-family: var(--font-dm); }
+
+/* ── NAVBAR scroll effect ── */
+#navbar {
+  background: transparent;
+}
+#navbar.scrolled {
+  background: rgba(250, 250, 249, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* ── HERO ── */
+.hero-section {
+  background: #111;
+}
+.hero-bg {
+  background: linear-gradient(
+    160deg,
+    #2c2416 0%,
+    #1a1208 40%,
+    #0d0d0d 100%
+  );
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(180, 83, 9, 0.15) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Hero text animations */
+.hero-label  { animation: fadeUp 0.8s 0.3s ease forwards; }
+.hero-title  { animation: fadeUp 1s 0.5s ease forwards; }
+.hero-actions{ animation: fadeUp 0.8s 0.9s ease forwards; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll line animation */
+.scroll-line { position: relative; }
+.scroll-fill {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  height: 100%;
+  animation: scrollFill 2s ease-in-out infinite;
+}
+@keyframes scrollFill {
+  0%   { top: -100%; }
+  50%  { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ── MARQUEE ── */
+.marquee-track {
+  animation: marquee 22s linear infinite;
+  display: inline-flex;
+  gap: 4rem;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── CATEGORY CARDS ── */
+.cat-bg-1 {
+  background-image: linear-gradient(135deg, #8b7355 0%, #5c4a2a 50%, #3a2d1a 100%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%235c4a2a'/%3E%3Cellipse cx='200' cy='250' rx='120' ry='180' fill='%238b7355' opacity='0.4'/%3E%3Ccircle cx='150' cy='100' r='60' fill='%23b45309' opacity='0.2'/%3E%3C/svg%3E"),
+  linear-gradient(135deg, #8b7355, #3a2d1a);
+}
+.cat-bg-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%232d2d2d'/%3E%3Cellipse cx='200' cy='300' rx='150' ry='200' fill='%23404040' opacity='0.6'/%3E%3Ccircle cx='300' cy='150' r='80' fill='%23b45309' opacity='0.15'/%3E%3C/svg%3E"),
+  linear-gradient(135deg, #404040, #1a1a1a);
+}
+.cat-bg-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%23c9b99a'/%3E%3Cellipse cx='200' cy='280' rx='140' ry='190' fill='%23d4c4a8' opacity='0.5'/%3E%3Ccircle cx='100' cy='200' r='70' fill='%23b45309' opacity='0.1'/%3E%3C/svg%3E"),
+  linear-gradient(135deg, #c9b99a, #8b7355);
+}
+
+/* ── PRODUCT CARDS ── */
+.product-card {
+  transition: transform 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #f5f4f0;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.04);
+}
+
+.product-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+  transform: translateY(0);
+}
+
+.product-actions button {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-add-cart {
+  flex: 1;
+  background: #1c1917;
+  color: #fff;
+}
+.btn-add-cart:hover {
+  background: #b45309;
+}
+
+.btn-wishlist {
+  background: #fff;
+  color: #1c1917;
+  border: 1px solid #e7e5e4;
+  width: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-wishlist.active {
+  background: #fef3c7;
+  border-color: #b45309;
+  color: #b45309;
+}
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-dm);
+  z-index: 2;
+}
+
+.badge-new  { background: #1c1917; color: #fff; }
+.badge-sale { background: #b45309; color: #fff; }
+
+/* Rating stars */
+.star { color: #b45309; font-size: 0.7rem; }
+.star.empty { color: #d6d3d1; }
+
+/* ── PROMO SECTION ── */
+.promo-section {}
+.promo-bg {
+  background: linear-gradient(160deg, #1c1208 0%, #0d0b06 100%);
+}
+.promo-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 40%, rgba(180,83,9,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 80% 70%, rgba(180,83,9,0.1) 0%, transparent 60%);
+}
+.promo-section > .relative { position: relative; z-index: 1; }
+
+/* ── FILTER ANIMATION ── */
+.product-card {
+  animation: productFadeIn 0.4s ease forwards;
+}
+@keyframes productFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CART DRAWER ── */
+#cartDrawer {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#cartDrawer.open {
+  transform: translateX(0);
+}
+
+.cart-item-img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f5f4f0;
+}
+
+/* ── MODAL ── */
+#modalOverlay.active {
+  display: flex !important;
+  opacity: 1;
+}
+#productModal.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.size-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  border: 1px solid #e7e5e4;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-dm);
+}
+.size-btn:hover {
+  border-color: #1c1917;
+}
+.size-btn.selected {
+  background: #1c1917;
+  color: #fff;
+  border-color: #1c1917;
+}
+
+/* ── TOAST ── */
+#toast.show {
+  display: block !important;
+  animation: toastIn 0.3s ease, toastOut 0.3s 2.3s ease forwards;
+}
+@keyframes toastIn  { from { opacity:0; transform: translate(-50%, 12px); } to { opacity:1; transform: translate(-50%, 0); } }
+@keyframes toastOut { from { opacity:1; } to { opacity:0; } }
+
+/* ── FILTER BUTTONS ── */
+.filter-btn.active {
+  background: #1c1917 !important;
+  color: #fff !important;
+  border-color: #1c1917 !important;
+}
+
+/* ── RESPONSIVE tweaks ── */
+@media (max-width: 640px) {
+  .hero-title { font-size: 4rem; }
+  .product-actions { transform: translateY(0); }
+}
+
+/* ── NEWSLETTER ── */
+#newsletterForm input:focus {
+  border-color: #1c1917;
+}
+
+/* ── WISHLIST heart fill ── */
+.btn-wishlist.active svg {
+  fill: #b45309;
+  stroke: #b45309;
+}
+
+/* Smooth scroll sections reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
